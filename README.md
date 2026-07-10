@@ -1,19 +1,32 @@
-# SPAN Documents
+# SPAN Documentation
 
-Documentation and handoff materials for the SPAN project.
+This repository contains the central technical documentation for SPAN.
 
-This repository is separate from the application source repository so project
-documentation, technical handoff notes, and planning documents can be maintained
-without mixing them into the Flask application codebase.
+## Local preview
 
-## Contents
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+mkdocs serve
+```
 
-- `application/span_application_readme.md` - current application handoff README.
-- `handoff/directory_structure.md` - concise application directory map for reviewers and AI prompts.
-- `handoff/holocaust_search_handoff.md` - Holocaust PostgreSQL search notes.
-- `database/holocaust_pgvector_search_schema.sql` - schema reference for the Holocaust search layer.
-- `project-plans/` - project planning and technical team documents.
+Open:
 
-## Related Repository
+```text
+http://127.0.0.1:8000
+```
 
-- Application code: `SpaceTimeNarratives/span`
+## Build
+
+```bash
+mkdocs build
+```
+
+## Publish to GitHub Pages
+
+```bash
+mkdocs gh-deploy
+```
+
+The documentation should be maintained as the single operational reference for Lancaster University IT Services.

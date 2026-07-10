@@ -1,0 +1,70 @@
+site_name: SPAN System Administration
+site_description: Deployment, operations, database, security, and troubleshooting documentation for SPAN
+site_url: https://spacetimenarratives.github.io/span-documents/
+
+repo_name: SpaceTimeNarratives/span-documents
+repo_url: https://github.com/SpaceTimeNarratives/span-documents
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.code.annotate
+    - search.highlight
+    - search.suggest
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - System overview: architecture.md
+      - Docker networking: docker-networking.md
+      - Repository organization: repositories.md
+  - Deployment:
+      - Prerequisites: prerequisites.md
+      - Database deployment: database-deployment.md
+      - Application deployment: application-deployment.md
+      - Validation: validation.md
+  - Administration:
+      - Routine operations: operations.md
+      - Backup and recovery: backup-recovery.md
+      - Security hardening: security.md
+      - Maintenance schedule: maintenance.md
+  - Troubleshooting:
+      - Troubleshooting guide: troubleshooting.md
+      - Decision trees: decision-trees.md
+  - Reference:
+      - Dockerfile: appendix/dockerfile.md
+      - Application Compose: appendix/app-compose.md
+      - Database Compose: appendix/database-compose.md
+      - Environment files: appendix/environment.md
+      - Database restore: appendix/restore-database.md
+      - Command reference: appendix/commands.md
