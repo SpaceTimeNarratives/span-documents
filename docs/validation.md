@@ -8,36 +8,30 @@ Complete these checks after deployment.
 docker ps
 ```
 
-Confirm:
+Confirm that `span-app` is running and `span-postgres` is healthy.
 
-- `span-app` is running
-- `span-postgres` is healthy
-- `span-pgadmin` is running if enabled
-
-## Database connection
+## Database
 
 ```bash
-docker exec -it span-postgres psql -U root -d lakedistrict -c "\dt"
+docker exec span-postgres psql -U root -d lakedistrict -c "\dt"
 ```
 
-## pgvector
+## Application, logged out
 
 ```bash
-docker exec -it span-postgres psql -U root -d lakedistrict -c "SELECT extname FROM pg_extension WHERE extname = 'vector';"
+curl -I http://127.0.0.1:8080/                        # 302 to /login
+curl -I http://127.0.0.1:8080/login                   # 200
+curl -I http://127.0.0.1:8080/api/shoah_youtube       # 401
+curl -I http://127.0.0.1:8080/static/json/Lakes.json        # 401
 ```
 
-## Application
+## Application, logged in (browser)
 
-```bash
-curl -I http://localhost:8080
-```
+Open the public HTTPS address, register or log in, then check:
 
-## Browser validation
-
-Open:
-
-```text
-http://SERVER_ADDRESS:8080
-```
-
-After reverse-proxy configuration, validate the public HTTPS URL.
+- The sidebar lists the tools under **Shoah YouTube Testimonies**, **Lake District Writing** and
+  **Both Collections**.
+- On the home page, the **Try** buttons open Shoah YouTube Search, Survivor Testimonial Graph, Lake Search
+  and Lake Compare with results.
+- `/ht_index` returns 404 unless `ENABLE_HOLOCAUST_CORPUS=true`.
+- `docker logs span-app` shows no tracebacks.

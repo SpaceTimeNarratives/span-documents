@@ -1,5 +1,7 @@
 # Database Docker Compose
 
+`docker-compose.yml` in the `span-database` repository. Change the `volumes:` path for your server.
+
 ```yaml
 services:
   postgres:
@@ -7,33 +9,18 @@ services:
     container_name: span-postgres
     restart: always
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: lakedistrict
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+      - /srv/span/postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U root -d lakedistrict"]
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - span-network
-
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: span-pgadmin
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
-      PGADMIN_LISTEN_PORT: 80
-    ports:
-      - "9090:80"
-    depends_on:
-      - postgres
     networks:
       - span-network
 

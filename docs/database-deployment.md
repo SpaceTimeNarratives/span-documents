@@ -3,25 +3,30 @@
 ## 1. Clone the repository
 
 ```bash
-cd ~/docker
+mkdir -p ~/docker && cd ~/docker
 git clone https://github.com/SpaceTimeNarratives/span-database.git
 cd span-database
 ```
 
-## 2. Create the environment file
+## 2. Set the data folder and password
+
+In `docker-compose.yml`, change the `volumes:` path to a folder on this server, for example
+`/srv/span/postgres_data:/var/lib/postgresql/data`.
 
 ```bash
-cp .env.example .env
-nano .env
+cp .env.example .env && chmod 600 .env
+nano .env        # set a strong POSTGRES_PASSWORD
 ```
 
-Use strong production credentials.
+The password only takes effect when the data folder is first created.
 
-## 3. Start the database services
+## 3. Start the database
 
 ```bash
 docker compose up -d
 ```
+
+This also creates the `span-network` Docker network.
 
 ## 4. Verify status
 
@@ -34,24 +39,24 @@ Expected status:
 
 ```text
 span-postgres   Up (healthy)
-span-pgadmin    Up
 ```
 
-## 5. Restore the database
+## 5. Restore the databases
 
-Follow [Database Restore](appendix/restore-database.md).
+Follow [Database Restore](appendix/restore-database.md). Restore `holocaust` only if the restricted corpus
+will be used.
 
-## 6. Verify pgvector
+## 6. Verify the extensions
 
 ```bash
-docker exec -it span-postgres psql -U root -d lakedistrict -c "SELECT extname, extversion FROM pg_extension WHERE extname = 'vector';"
+docker exec span-postgres psql -U root -d lakedistrict -c "SELECT extname, extversion FROM pg_extension;"
 ```
 
-If no row is returned:
+Expect `vector`, `pg_trgm` and `unaccent` (plus `plpgsql`). The dumps create them; if one is missing:
 
 ```bash
-docker exec -it span-postgres psql -U root -d lakedistrict -c "CREATE EXTENSION IF NOT EXISTS vector;"
+docker exec span-postgres psql -U root -d lakedistrict -c "CREATE EXTENSION IF NOT EXISTS vector;"
 ```
 
 !!! note
-    PostgreSQL extensions are enabled per database. Repeat the verification for every database that uses vector columns.
+    PostgreSQL extensions are enabled per database. Repeat the check for `holocaust` if it is installed.

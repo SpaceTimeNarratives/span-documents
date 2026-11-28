@@ -1,45 +1,40 @@
 # Backup and Recovery
 
-## Recommended format
+## What to back up
 
-Use logical PostgreSQL backups:
+| Item | How | How often |
+|---|---|---|
+| `lakedistrict` database | `pg_dump -Fc` | after any data change; the data is otherwise static |
+| `holocaust` database (if installed) | `pg_dump -Fc` | after any data change |
+| `users.db` (login accounts) | SQLite `.backup` | weekly; it changes when researchers register |
+| `ht.db` (if installed) | file copy | only when the data is regenerated |
+| application `.env` | copy to secure storage | after any change |
 
-- `.sql`
-- `.sql.gz`
+Do not copy the raw PostgreSQL data folder between systems as the primary transfer method.
 
-Do not copy the raw PostgreSQL data directory between systems as the primary transfer method.
-
-## Backup workflow
-
-```mermaid
-flowchart LR
-    DB[(PostgreSQL)] --> DUMP[pg_dump]
-    DUMP --> SQL[SQL or SQL.GZ]
-    SQL --> STORE[Secure Storage]
-    STORE --> TEST[Test Restore]
-```
-
-## Create a backup
+## Create backups
 
 ```bash
-docker exec span-postgres pg_dump -U root -d lakedistrict > lakedistrict_$(date +%Y%m%d).sql
+mkdir -p ~/span-backups/$(date +%F) && cd ~/span-backups/$(date +%F)
+docker exec span-postgres pg_dump -U root -Fc lakedistrict > lakedistrict.dump
+docker exec span-postgres pg_dump -U root -Fc holocaust > holocaust.dump      # if installed
+sqlite3 /srv/span/data/users.db ".backup 'users.db'"       # safe while the app is running
+sha256sum * > SHA256SUMS
 ```
 
-Compressed:
-
-```bash
-docker exec span-postgres pg_dump -U root -d lakedistrict | gzip > lakedistrict_$(date +%Y%m%d).sql.gz
-```
+`deploy/make_handoff_package.sh` in the application repository does the same in one step.
 
 ## Recovery workflow
 
 ```mermaid
 flowchart TD
-    A[Provision Ubuntu VM] --> B[Install Docker]
+    A[Provision Ubuntu server] --> B[Install Docker]
     B --> C[Deploy span-database]
-    C --> D[Restore PostgreSQL dump]
-    D --> E[Deploy span-app]
-    E --> F[Validate database and application]
+    C --> D[Restore the dumps with pg_restore]
+    D --> E[Put users.db and ht.db in the data folder]
+    E --> F[Deploy span-app]
+    F --> G[Validate]
 ```
 
-Restricted data must be stored and transferred through approved secure institutional systems.
+Backups containing `users.db` or the Holocaust data must be stored and transferred through approved
+secure institutional systems.

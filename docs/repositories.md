@@ -1,12 +1,10 @@
 # Repository Organization
 
-## Central documentation
+## Documentation (this site)
 
 ```text
-SpaceTimeNarratives/span-docs
+SpaceTimeNarratives/span-documents
 ```
-
-This repository is the primary operational reference.
 
 ## Application
 
@@ -14,17 +12,19 @@ This repository is the primary operational reference.
 SpaceTimeNarratives/span
 ```
 
-Expected content:
+Main content:
 
 ```text
 Dockerfile
-docker-compose.yml
+docker-compose.app.yml   # the app alone, joining span-network (production)
+docker-compose.yaml      # app + database together (local development)
 requirements.txt
-config.py
 gunicorn-cfg.py
 run.py
-apps/
-.env.example
+apps/                    # Flask code; apps/main/tools.py lists the research tools shown in the UI
+env.sample               # copy to .env
+deploy/make_handoff_package.sh
+docs/DEPLOY.md           # one-page quick start
 ```
 
 ## Database deployment
@@ -33,23 +33,30 @@ apps/
 SpaceTimeNarratives/span-database
 ```
 
-Expected content:
+Content:
 
 ```text
 docker-compose.yml
+.env.example
 README.md
 restore_database.md
-.env.example
 .gitignore
 ```
 
 ## Data distribution
 
-PostgreSQL dump files should be distributed separately.
+Data is never stored in Git. `deploy/make_handoff_package.sh` (in the application repository) builds a
+package on the current server:
 
-Recommended formats:
+```text
+span-handoff-YYYYMMDD/
+  lakedistrict.dump  holocaust.dump   # pg_dump custom format (-Fc); restore with pg_restore
+  ht.db                               # SQLite, restricted Holocaust data
+  users.db                            # SQLite, login accounts (personal data; only if agreed)
+  SHA256SUMS
+```
 
-- `.sql`
-- `.sql.gz`
+Check it on arrival with `sha256sum -c SHA256SUMS`.
 
-Restricted Holocaust data must be transferred only through an approved secure institutional method.
+Restricted Holocaust data and `users.db` must be transferred only through an approved secure
+institutional method.
