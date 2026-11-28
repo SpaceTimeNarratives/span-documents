@@ -33,5 +33,5 @@ Open the public HTTPS address, register or log in, then check:
   **Both Collections**.
 - On the home page, the **Try** buttons open Shoah YouTube Search, Survivor Testimonial Graph, Lake Search
   and Lake Compare with results.
-- `/ht_index` returns 404 unless `ENABLE_HOLOCAUST_CORPUS=true`.
+- `/ht_search` returns 404 (the restricted corpus is not part of SPAN).
 - `docker logs span-app` shows no tracebacks.

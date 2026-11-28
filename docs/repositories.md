@@ -50,13 +50,13 @@ package on the current server:
 
 ```text
 span-handoff-YYYYMMDD/
-  lakedistrict.dump  holocaust.dump   # pg_dump custom format (-Fc); restore with pg_restore
-  ht.db                               # SQLite, restricted Holocaust data
-  users.db                            # SQLite, login accounts (personal data; only if agreed)
+  lakedistrict.dump                   # pg_dump custom format (-Fc); restore with pg_restore
+  users.db                            # SQLite, login accounts (personal data; only with --with-users)
   SHA256SUMS
 ```
 
 Check it on arrival with `sha256sum -c SHA256SUMS`.
 
-Restricted Holocaust data and `users.db` must be transferred only through an approved secure
-institutional method.
+`--with-restricted` also exports the restricted Holocaust corpus (`holocaust.dump`, `ht.db`) for archive or
+approved research use; SPAN never reads it. Restricted data and `users.db` must be transferred only through an
+approved secure institutional method.

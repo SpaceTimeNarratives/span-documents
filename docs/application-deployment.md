@@ -13,7 +13,6 @@ cd span
 ```bash
 sudo mkdir -p /srv/span/data
 sudo cp users.db /srv/span/data/                 # login accounts, from the data package
-sudo cp ht.db /srv/span/data/                    # only if the restricted corpus will be used
 sudo chown -R "$USER" /srv/span/data && chmod 700 /srv/span/data
 ```
 
@@ -35,7 +34,6 @@ SECRET_KEY=<output of: python3 -c "import secrets; print(secrets.token_hex(32))"
 POSTGRES_USER=root
 POSTGRES_PASSWORD=<the database password>
 SPAN_DATA_HOST_DIR=/srv/span/data
-ENABLE_HOLOCAUST_CORPUS=false
 GUNICORN_WORKERS=2
 ```
 

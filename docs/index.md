@@ -4,8 +4,8 @@ SPAN is a Docker-based research application consisting of:
 
 - A Python Flask web application served by Gunicorn (`span-app`)
 - PostgreSQL 13 with the `pgvector`, `pg_trgm` and `unaccent` extensions (`span-postgres`), holding the
-  `lakedistrict` database and, optionally, the restricted `holocaust` database
-- A data folder with two SQLite files: `users.db` (login accounts) and `ht.db` (restricted Holocaust data)
+  `lakedistrict` database
+- A data folder with one SQLite file: `users.db` (login accounts)
 - Separate application and database Docker stacks connected through a shared Docker network
 
 This site is the **single reference** for deploying, operating, backing up, securing and troubleshooting SPAN.
@@ -34,4 +34,5 @@ Existing system issue:
 
 !!! warning
     Production `.env` files, database dumps and the SQLite files must not be committed to any public Git
-    repository. `users.db` holds personal data, and the Holocaust data is restricted.
+    repository. `users.db` holds personal data. The restricted Holocaust corpus is permanently blocked from
+    SPAN and is never part of an application deployment.

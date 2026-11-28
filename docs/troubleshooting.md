@@ -33,9 +33,10 @@ Check container health, credentials, storage permissions and free disk space.
 Logged-out requests for pages redirect to `/login`, and data files and APIs return `401`. This is expected.
 If a logged-in user sees it, check that `SECRET_KEY` has not changed (which logs everyone out).
 
-## A Holocaust page returns 404
+## An old Holocaust corpus page returns 404
 
-Expected unless `ENABLE_HOLOCAUST_CORPUS=true` and the `holocaust` database and `ht.db` are installed.
+Expected. `/ht_index`, `/ht_search`, `/ht_emotion` and `/api/ht/...` were removed: the restricted corpus is
+permanently blocked from SPAN. The Shoah YouTube tools are unaffected.
 
 ## pgvector errors
 

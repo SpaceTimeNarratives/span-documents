@@ -17,12 +17,10 @@ POSTGRES_PASSWORD=CHANGE_ME
 | `SECRET_KEY` | random, fixed | Signs login sessions; changing it logs everyone out |
 | `POSTGRES_USER`, `POSTGRES_PASSWORD` | as in the database | Database login |
 | `POSTGRES_HOST` | unset | Override the database host if needed |
-| `LD_DB_NAME`, `HT_DB_NAME` | `lakedistrict`, `holocaust` | Database names |
-| `SPAN_DATA_HOST_DIR` | e.g. `/srv/span/data` | Folder holding `users.db` and `ht.db` |
-| `ENABLE_HOLOCAUST_CORPUS` | `false` | `true` only if the restricted data is installed |
+| `LD_DB_NAME` | `lakedistrict` | Database name |
+| `SPAN_DATA_HOST_DIR` | e.g. `/srv/span/data` | Folder holding `users.db` |
 | `GUNICORN_WORKERS` | `2` | Worker processes (about 90 MB each) |
 | `STATIC_MAX_AGE` | unset (3600) | Browser cache time for static files, in seconds |
-| `SEARCH_MODE` | `lexical` | Search mode for the Holocaust corpus |
 
 !!! warning
     Never place real credentials in `env.sample` or `.env.example`.

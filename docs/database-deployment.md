@@ -41,10 +41,9 @@ Expected status:
 span-postgres   Up (healthy)
 ```
 
-## 5. Restore the databases
+## 5. Restore the database
 
-Follow [Database Restore](appendix/restore-database.md). Restore `holocaust` only if the restricted corpus
-will be used.
+Follow [Database Restore](appendix/restore-database.md). SPAN needs only `lakedistrict`.
 
 ## 6. Verify the extensions
 
@@ -59,4 +58,4 @@ docker exec span-postgres psql -U root -d lakedistrict -c "CREATE EXTENSION IF N
 ```
 
 !!! note
-    PostgreSQL extensions are enabled per database. Repeat the check for `holocaust` if it is installed.
+    PostgreSQL extensions are enabled per database.

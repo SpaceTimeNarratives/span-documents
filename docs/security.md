@@ -14,9 +14,10 @@
 ## Built-in access control
 
 - Every page and API requires a login; only styling, scripts and icons are public.
-- Data files under `/static/data`, `/static/json`, `/static/span_analysis` and `/static/docs` require a
+- Data files under `/static/data`, `/static/json` and `/static/span_analysis` require a
   login. Check after each deployment that `curl -I https://<site>/static/json/Lakes.json` returns `401`.
-- The restricted Holocaust corpus is off unless `ENABLE_HOLOCAUST_CORPUS=true`.
+- The restricted Holocaust corpus is permanently blocked from the application: no page, API or file reads it,
+  and `ht.db` must not be placed in the app's data folder.
 
 ## Restricted dataset
 
