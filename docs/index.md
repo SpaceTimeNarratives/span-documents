@@ -9,6 +9,8 @@ SPAN is a Docker-based research application consisting of:
 - Separate application and database Docker stacks connected through a shared Docker network
 
 This site is the **single reference** for deploying, operating, backing up, securing and troubleshooting SPAN.
+What the research tools do (their controls, exports and limits) and how the data were derived is documented
+in the application itself: **User Guide**, sections 3 (The tools) and 6 (Data and methods), at `/user_guide`.
 The application repository's `docs/DEPLOY.md` is a one-page quick start that points here.
 
 ## Primary repositories
